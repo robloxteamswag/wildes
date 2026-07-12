@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team Notes</title>
+  <link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="%23ff1a1a"/><stop offset=".17" stop-color="%23ff9900"/><stop offset=".34" stop-color="%23ffee00"/><stop offset=".5" stop-color="%2326d367"/><stop offset=".67" stop-color="%2300cfff"/><stop offset=".84" stop-color="%233b5bff"/><stop offset="1" stop-color="%23c14bff"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(%23r)"/></svg>' />
+  <link rel="icon" type="image/png" href="favicon-rainbow.png" />
+
+  <!-- ===== Install as an app on iPhone/Android (Add to Home Screen → full screen, no Safari bars) ===== -->
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-title" content="Team Notes" />
+  <meta name="theme-color" content="#1a1816" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&family=Patrick+Hand&family=Gochi+Hand&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20260711k" />
+</head>
+<body>
+
+  <!-- ============ BOOT SPLASH (shown while we check for an existing session) ============ -->
+  <div id="boot-splash" class="boot-splash"><div class="boot-logo">📝</div></div>
+
+  <!-- ============ LOGIN SCREEN ============ -->
+  <div id="login-screen" class="login-screen hidden">
+    <div class="login-card">
+      <h1 class="login-title">📝 Team Notes</h1>
+      <p class="login-sub">Sign in to your Roblox team workspace</p>
+
+      <div class="role-toggle">
+        <button class="mode-btn active" data-mode="login" type="button">Log in</button>
+        <button class="mode-btn" data-mode="signup" type="button">Sign up</button>
+      </div>
+
+      <!-- Log in -->
+      <div id="auth-login" class="login-form">
+        <label class="field-label">Your name</label>
+        <input id="li-name" class="text-input" type="text" autocomplete="username" placeholder="e.g. Bryan" />
+        <label class="field-label">Password</label>
+        <input id="li-pass" class="text-input" type="password" autocomplete="current-password" placeholder="••••••••" />
+        <label class="remember-row"><input id="li-remember" type="checkbox" checked /> Remember me</label>
+        <button id="li-btn" class="primary-btn" type="button">Log in</button>
+        <button id="guest-btn" class="ghost-btn guest-btn hidden" type="button">🧪 Sign in as Guest (test site)</button>
+      </div>
+
+      <!-- Sign up -->
+      <div id="auth-signup" class="login-form hidden">
+        <label class="field-label">Your name</label>
+        <input id="su-name" class="text-input" type="text" placeholder="e.g. Bryan" autocomplete="off" />
+        <label class="field-label">Pick your color</label>
+        <div id="color-palette" class="color-palette"></div>
+        <label class="field-label">Password</label>
+        <input id="su-pass" class="text-input" type="password" autocomplete="new-password" placeholder="any password (even 1 letter)" />
+        <button id="su-btn" class="primary-btn" type="button">Create account</button>
+      </div>
+
+      <p id="login-error" class="login-error hidden"></p>
+    </div>
+  </div>
+
+  <!-- ============ APP ============ -->
+  <div id="app" class="app hidden">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span class="logo">📝 Team Notes</span>
+      </div>
+
+      <div id="tabs-section">
+        <div class="sidebar-section-title">
+          <span id="tabs-section-title">Note Tabs</span>
+          <button id="add-tab-btn" class="icon-btn" title="New tab" type="button">＋</button>
+        </div>
+        <nav id="tab-list" class="tab-list"></nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <button id="nav-command" class="nav-btn admin-only hidden" type="button">🧭 Command Center</button>
+        <button id="nav-personal" class="nav-btn admin-only hidden" type="button">✅ Personal</button>
+        <button id="nav-notes" class="nav-btn nt-visible hidden" type="button">📝 Notes</button>
+        <button id="nav-urgent" class="nav-btn hidden" type="button">🚨 Urgent Task</button>
+        <button id="nav-devboard" class="nav-btn dev-visible hidden" type="button">🗂 Developer Board</button>
+        <button id="nav-assetreq" class="nav-btn hidden" type="button">🧩 Asset Requests</button>
+        <button id="nav-devstats" class="nav-btn hidden" type="button">📊 My Stats</button>
+        <button id="nav-worklog" class="nav-btn hidden" type="button">🕒 $ubmit Time</button>
+        <button id="nav-imagegen" class="nav-btn nt-visible hidden" type="button">🎨 Image Generation</button>
+        <button id="nav-whiteboard" class="nav-btn nt-visible hidden" type="button">🖼️ Whiteboard</button>
+        <button id="nav-promptfeed" class="nav-btn hidden" type="button">🧵 Prompt Feed</button>
+        <button id="nav-assets" class="nav-btn hidden" type="button">🗃️ Asset Manager</button>
+        <button id="nav-acquire" class="nav-btn hidden" type="button">🎯 Acquire Game</button>
+        <button id="nav-testing" class="nav-btn hidden" type="button">🎮 Team Testing</button>
+        <button id="nav-dashboard" class="nav-btn admin-only hidden" type="button">📊 Dashboard</button>
+        <button id="nav-history" class="nav-btn hidden" type="button">📜 History</button>
+        <button id="nav-rejections" class="nav-btn hidden" type="button">🔔 Notifications</button>
+        <button id="nav-leaderboard" class="nav-btn hidden" type="button">🏆 Leaderboard</button>
+        <button id="nav-settings" class="nav-btn admin-only hidden" type="button">⚙️ Settings</button>
+      </div>
+      <div id="app-version" class="app-version" title="App version on THIS device. Every device should show the same one — if a phone/tab shows an older number, fully close &amp; reopen it.">·</div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="topbar">
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Menu">☰</button>
+        <div id="view-title" class="view-title">Notes</div>
+        <button id="info-btn" class="ghost-btn info-btn hidden" type="button" title="Training video">ℹ️ Info</button>
+        <button id="recap-btn" class="ghost-btn recap-btn hidden" type="button" title="Your recap">👋 Recap</button>
+        <div id="pinned-tabs" class="pinned-tabs"></div>
+        <button id="top-leaderboard" class="top-lb hidden" type="button">🏆 <span class="top-lb-full">Leaderboard</span></button>
+        <div class="user-chip">
+          <div id="test-switch" class="test-switch hidden"></div>
+          <button id="link-btn" class="search-btn" type="button" title="Copy a link to this page (paste in Discord)">🔗 <span class="search-btn-lbl">Link</span></button>
+          <button id="search-btn" class="search-btn" type="button" title="Search (Ctrl+K)">🔍 <span class="search-btn-lbl">Search</span></button>
+          <span id="user-dot" class="user-dot"></span>
+          <span id="user-name-label"></span>
+          <button id="logout-btn" class="ghost-btn" type="button">Log out</button>
+        </div>
+      </header>
+
+      <div id="view-container" class="view-container"></div>
+    </main>
+    <div id="sidebar-scrim" class="sidebar-scrim"></div>
+  </div>
+
+  <!-- ============ DRAW MODAL ============ -->
+  <div id="draw-modal" class="modal hidden">
+    <div class="modal-card draw-card">
+      <div class="modal-head">
+        <strong>Mark up image</strong>
+        <button id="draw-close" class="icon-btn" type="button">✕</button>
+      </div>
+      <div class="draw-toolbar">
+        <div id="draw-colors" class="draw-colors"></div>
+        <label class="brush-label">Size
+          <input id="brush-size" type="range" min="2" max="30" value="6" />
+        </label>
+        <button id="draw-addtext" class="ghost-btn" type="button">Aa Add text</button>
+        <button id="draw-undo" class="ghost-btn" type="button">Undo</button>
+        <button id="draw-clear" class="ghost-btn" type="button">Clear drawing</button>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="draw-canvas"></canvas>
+      </div>
+      <div class="modal-actions">
+        <button id="draw-cancel" class="ghost-btn" type="button">Cancel</button>
+        <button id="draw-save" class="primary-btn" type="button">Save markup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ EDIT NOTE MODAL ============ -->
+  <div id="edit-modal" class="modal hidden">
+    <div class="modal-card edit-card">
+      <div class="modal-head">
+        <strong>Edit note</strong>
+        <button id="edit-close" class="icon-btn" type="button">✕</button>
+      </div>
+      <div id="edit-body" class="edit-body"></div>
+    </div>
+  </div>
+
+  <!-- ============ TASK / NOTE DETAIL MODAL ============ -->
+  <div id="detail-modal" class="modal hidden">
+    <div class="modal-card detail-card">
+      <div class="modal-head">
+        <strong id="detail-title">Task</strong>
+        <button id="detail-close" class="icon-btn" type="button">✕</button>
+      </div>
+      <div id="detail-body" class="detail-body"></div>
+    </div>
+  </div>
+
+  <!-- ============ IMAGE LIGHTBOX ============ -->
+  <div id="lightbox" class="lightbox hidden">
+    <img id="lightbox-img" alt="note image" />
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js?v=20260711k"></script>
+</body>
+</html>
